@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+/* Class-based dark mode so next-themes can override the system default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000; /* borders, shadows, main text */
+  --primary: #00c2ff; /* vibrant cyan */
+  --primary-foreground: #000000;
+  --secondary: #ff3b30; /* bright red (rec dot) */
+  --success: #4cd964; /* bright green (completed) */
+  --muted: #666666; /* tentative transcript / muted text */
+  --card: #ffffff;
+}
+
+.dark {
+  --background: #121212;
+  --foreground: #ffffff;
+  --primary: #00c2ff;
+  --primary-foreground: #000000;
+  --secondary: #ff3b30;
+  --success: #4cd964;
+  --muted: #aaaaaa;
+  --card: #1c1c1c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-success: var(--success);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-border: var(--foreground);
+
+  --font-mono: var(--font-plex-mono), ui-monospace, monospace;
+  --font-sans: var(--font-plex-mono), ui-monospace, monospace;
+
+  --radius: 0px;
+}
+
+@layer base {
+  * {
+    border-color: var(--foreground);
+  }
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-plex-mono), ui-monospace, monospace;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer utilities {
+  /* Hard, un-blurred offset shadows — the defining neo-brutalist feature. */
+  .shadow-brutal {
+    box-shadow: 4px 4px 0 0 var(--foreground);
+  }
+  .shadow-brutal-sm {
+    box-shadow: 2px 2px 0 0 var(--foreground);
+  }
+  .shadow-brutal-lg {
+    box-shadow: 6px 6px 0 0 var(--foreground);
+  }
+  /* Press interaction: nudge into the shadow. */
+  .press {
+    transition: transform 80ms ease, box-shadow 80ms ease;
+  }
+  .press:active {
+    transform: translate(4px, 4px);
+    box-shadow: 0 0 0 0 var(--foreground);
+  }
+}

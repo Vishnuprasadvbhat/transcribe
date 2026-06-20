@@ -1,0 +1,28 @@
+[project]
+name = "kscribe"
+version = "0.1.0"
+description = "Local real-time transcription & summarization network app"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.34",
+    "sqlalchemy>=2.0",
+    "pydantic-settings>=2.0",
+    "pydantic[email]>=2.0",
+    "pyjwt>=2.9",
+    "bcrypt>=4.2",
+    "python-multipart>=0.0.12",
+    "numpy>=2.0",
+    "httpx>=0.27",
+    "websockets>=13.0",
+    "anthropic>=0.40",
+    "faster-whisper>=1.1",
+    "pyaudio>=0.2.14",
+]
+
+[tool.uv]
+package = false
+
+[dependency-groups]
+dev = []
